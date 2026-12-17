@@ -31,7 +31,7 @@ model="deepseek-chat" 和 base_url="https://api.deepseek.com"
 model = init_chat_model(
     model="deepseek-chat", # deepseek-chat 对应 DeepSeek-V3.2 的非思考模式
     model_provider="deepseek",
-    api_key=os.getenv("deepseek-api"),
+    api_key=os.getenv("DEEPSEEK_API_KEY"),
     base_url="https://api.deepseek.com"
 )
 

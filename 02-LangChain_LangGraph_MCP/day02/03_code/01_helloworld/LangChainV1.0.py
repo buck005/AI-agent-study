@@ -2,16 +2,22 @@
 
 # 1.导入依赖
 import os
+import httpx
 from dotenv import load_dotenv
 from langchain.chat_models import init_chat_model
 
+load_dotenv()
+
 # 2.实例化模型
+# 创建一个忽略SSL证书验证的客户端，并设置较长的超时时间
+insecure_http_client = httpx.Client(verify=False, timeout=60.0)
 # 什么是关键字参数 k1=v1 ,k2 = v2
 model = init_chat_model(
     model="qwen-plus",
     model_provider="openai",
-    api_key=os.getenv("aliQwen-api"),
-    base_url="https://dashscope.aliyuncs.com/compatible-mode/v1"
+    api_key=os.getenv("QWEN_API_KEY"),
+    base_url="https://dashscope.aliyuncs.com/compatible-mode/v1",
+    http_client=insecure_http_client  # 注入自定义客户端
 )
 
 # 3.调用模型
@@ -29,7 +35,9 @@ model2 = init_chat_model(
     model="deepseek-v3",
     model_provider="openai",
     api_key=os.getenv("QWEN_API_KEY"),
-    base_url="https://dashscope.aliyuncs.com/compatible-mode/v1")
+    base_url="https://dashscope.aliyuncs.com/compatible-mode/v1",
+    http_client=insecure_http_client  # 注入自定义客户端
+)
 
 # 3.调用模型
 print(model2.invoke("你是谁").content)
