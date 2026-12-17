@@ -12,9 +12,9 @@ load_dotenv()
 
 # 2.实例化模型
 model = init_chat_model(
-    model="qwen-plus",
+    model="qwen-plus-2025-07-28",
     model_provider="openai",
-    api_key=os.getenv("aliQwen-api"),
+    api_key=os.getenv("QWEN_API_KEY"),
     base_url="https://dashscope.aliyuncs.com/compatible-mode/v1"
 )
 

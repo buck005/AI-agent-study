@@ -12,8 +12,12 @@ logs
 *.gz
 .npm
 .cursor
-.venv
+#.venv
 .npm-cache
 .env
 .DS_Store
 .zip
+*.zip
+*.pdf
+*.mmap
+*.DS_Store

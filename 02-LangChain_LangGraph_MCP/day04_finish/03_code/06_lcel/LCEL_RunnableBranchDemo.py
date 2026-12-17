@@ -11,6 +11,9 @@ from langchain_core.prompts import ChatPromptTemplate
 from loguru import logger
 from langchain_core.runnables import RunnableBranch
 import os
+from dotenv import load_dotenv
+
+load_dotenv()
 
 # 构建提示词
 english_prompt = ChatPromptTemplate.from_messages([
@@ -42,9 +45,9 @@ def determine_language(inputs):
 
 # 初始化模型
 model = init_chat_model(
-    model="qwen-plus",
+    model="qwen-plus-2025-07-28",
     model_provider="openai",
-    api_key=os.getenv("aliQwen-api"),
+    api_key=os.getenv("QWEN_API_KEY"),
     base_url="https://dashscope.aliyuncs.com/compatible-mode/v1"
 )
 

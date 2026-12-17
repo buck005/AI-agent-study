@@ -3,12 +3,15 @@ from langchain_core.output_parsers import StrOutputParser
 from langchain_core.prompts import PromptTemplate
 from langchain.chat_models import init_chat_model
 import os
+from dotenv import load_dotenv
+
+load_dotenv()
 
 # 设置本地模型
 llm = init_chat_model(
-    model="qwen-plus",
+    model="qwen-plus-2025-07-28",
     model_provider="openai",
-    api_key=os.getenv("aliQwen-api"),
+    api_key=os.getenv("QWEN_API_KEY"),
     temperature=0.0,
     base_url="https://dashscope.aliyuncs.com/compatible-mode/v1"
 )
